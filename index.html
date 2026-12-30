@@ -150,9 +150,41 @@
           </div>
 
           <p class="lembrete"><strong>Estimativa, não cálculo oficial.</strong> Confirme os valores com um contador especializado.</p>
+
+          <div class="so-impressao">
+            <h3>Dados usados na estimativa</h3>
+            <dl id="dados-usados"></dl>
+            <p>Esta ferramenta não substitui a consultoria de um contador especializado. As regras do split payment ainda não estão totalmente definidas e podem mudar.</p>
+            <p>Gerado em <span id="gerado-em"></span> em https://matheus-camilo-developer.github.io/simulador-split-payment/</p>
+          </div>
+
+          <button type="button" id="imprimir" class="principal">Salvar em PDF ou imprimir</button>
+          <p class="dica" id="dica-imprimir">Na janela que abrir, escolha "Salvar como PDF" no destino.</p>
         </div>
       </section>
     </div>
+
+    <section class="glossario" aria-labelledby="glossario-titulo">
+      <h2 id="glossario-titulo">Glossário</h2>
+      <div class="termos">
+        <article>
+          <h3>Split payment</h3>
+          <p>Divisão automática do pagamento. Quando o cliente paga, o IBS e a CBS da venda vão direto para o governo, e a empresa recebe o restante.</p>
+          <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">Regras na Lei Complementar 214/2025 (arts. 31 a 35)</a>
+        </article>
+        <article>
+          <h3>CBS</h3>
+          <p>Contribuição sobre Bens e Serviços. É o tributo federal que substitui o PIS e a Cofins. A alíquota padrão prevista para 2027 é de 10,4%.</p>
+          <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/cartilhas-e-folhetos/cartilhas-da-reforma-tributaria-do-consumo/cartilha_receita_federal_cbs.pdf">Cartilha da CBS, da Receita Federal (PDF)</a>
+        </article>
+        <article>
+          <h3>IBS</h3>
+          <p>Imposto sobre Bens e Serviços. É de estados e municípios e substitui o ICMS e o ISS aos poucos, até 2033. Em 2027 e 2028, a alíquota é de 0,1%.</p>
+          <a href="https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria">Reforma tributária no Ministério da Fazenda</a>
+        </article>
+      </div>
+      <p>Para acompanhar as novidades, veja a <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo">página da reforma tributária na Receita Federal</a>.</p>
+    </section>
 
     <section class="texto">
       <h2>O que muda no caixa</h2>
@@ -171,7 +203,7 @@
       <ul>
         <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">Lei Complementar 214/2025</a>: base de cálculo (art. 12), split payment (arts. 31 a 35) e alíquotas de transição (arts. 344 e 347)</li>
         <li><a href="https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html">Resolução do Senado 61/2026</a>: CBS de referência de 10,5% em 2027</li>
-        <li><a href="https://lefosse.com/noticias/alerta/stf-adia-cobranca-cbs-ibs-imposto-sel/">Lefosse</a>: adiamento da cobrança da CBS e do IBS no STF</li>
+        <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs">Comunicado da Receita Federal e do Comitê Gestor do IBS</a>: início da CBS e do IBS em 1º de março de 2027</li>
         <li><a href="https://mistrelloassessoria.com.br/insights/split-payment-em-2027-quando-comeca/">Mistrello</a>: situação do cronograma do split payment</li>
       </ul>
     </section>

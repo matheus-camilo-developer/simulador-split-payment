@@ -56,6 +56,7 @@ function atualizar() {
 
   const campos = semCalculo ? null : lerCampos();
   $('resultado').hidden = !campos;
+  document.body.classList.toggle('com-resultado', Boolean(campos));
   $('vazio').hidden = semCalculo || Boolean(campos);
   $('vazio').textContent = $('bruto').value.trim() === ''
     ? 'Digite o faturamento bruto mensal para ver a estimativa.'
@@ -85,6 +86,33 @@ function atualizar() {
   mostrarLinha('pagar', r.pagarDepois);
   mostrarLinha('recuperar', r.recuperar);
   mostrarLinha('saldo', r.saldoCredito);
+  listarDados(campos);
+}
+
+/** Resumo dos dados informados, que só aparece na versão impressa. */
+function listarDados(campos) {
+  const escolhido = (id) => $(id).selectedOptions[0].text;
+  const percentual = (n) => `${n.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}%`;
+  const incluido = form.elements.modo.value === 'incluido';
+  const linhas = [
+    ['Regime tributário', escolhido('regime')],
+    ['Redução de alíquota do setor', escolhido('reducao')],
+    ['Faturamento bruto mensal', moeda.format(campos.bruto)],
+    ['IBS e CBS no faturamento', incluido ? 'Já incluídos' : 'Somados por cima'],
+    ['Vendas sujeitas ao split', percentual(campos.percentualSplit)],
+    ['ICMS e ISS embutidos', moeda.format(campos.icmsIss)],
+    ['Compras que geram crédito', moeda.format(campos.compras)],
+    ['Alíquotas usadas', `CBS ${percentual(campos.cbs)} e IBS ${percentual(campos.ibs)}`],
+  ];
+  $('dados-usados').replaceChildren(...linhas.map(([nome, valor]) => {
+    const linha = document.createElement('div');
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    dt.textContent = nome;
+    dd.textContent = valor;
+    linha.append(dt, dd);
+    return linha;
+  }));
 }
 
 // Tema: claro por padrão; o escuro só entra se a pessoa escolher.
@@ -113,6 +141,11 @@ if (!Number.isNaN(publicadoEm.getTime())) {
   $('data-atualizacao').textContent = publicadoEm.toLocaleDateString('pt-BR');
   $('atualizacao').hidden = false;
 }
+
+$('imprimir').addEventListener('click', () => window.print());
+window.addEventListener('beforeprint', () => {
+  $('gerado-em').textContent = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+});
 
 form.addEventListener('submit', (e) => e.preventDefault());
 // Guarda o último texto válido de cada campo, para desfazer entradas recusadas.
