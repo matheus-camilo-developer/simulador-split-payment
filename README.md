@@ -4,15 +4,6 @@ Página estática que estima quanto do faturamento mensal de uma empresa será r
 
 > **Esta ferramenta não substitui um contador.** Os valores são estimativas.
 
-## Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub e envie estes arquivos para a branch `main`.
-2. Abra **Settings → Pages**.
-3. Em **Source**, escolha **Deploy from a branch**; depois, `main` e `/ (root)`.
-4. Salve. O endereço será `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
-
-Não há etapa de build.
-
 ## Rodar no computador
 
 Abrir o `index.html` com dois cliques não funciona, porque o navegador bloqueia módulos JavaScript em `file://`. Use um servidor local:
