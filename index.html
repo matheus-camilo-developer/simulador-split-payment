@@ -21,20 +21,20 @@
   </header>
 
   <main>
-    <aside class="aviso" aria-labelledby="aviso-titulo">
-      <h2 id="aviso-titulo">Esta ferramenta não substitui um contador</h2>
+    <details class="aviso" name="avisos">
+      <summary><h2>Esta ferramenta não substitui um contador</h2></summary>
       <p>Os valores são apenas <strong>estimativas</strong> do que seria retido e do que restaria com o split payment. Eles não substituem a consultoria de um contador especializado. Fale com um antes de tomar decisões.</p>
       <p><strong>As regras ainda não estão totalmente definidas.</strong> Alíquotas, datas e a forma de retenção podem mudar, e os resultados mudam junto.</p>
-    </aside>
+    </details>
 
-    <aside class="aviso datas" aria-labelledby="datas-titulo">
-      <h2 id="datas-titulo">Quando a cobrança pode começar</h2>
+    <details class="aviso datas" name="avisos">
+      <summary><h2>Quando a cobrança pode começar</h2></summary>
       <ul>
         <li><strong>CBS e IBS: 1º de março de 2027.</strong> A data vem de um acordo no STF que ainda depende do Plenário. Antes dele, o início previsto era 1º de janeiro de 2027.</li>
         <li><strong>Aumento do IBS: de 2029 a 2033.</strong> Ele começa em 0,1% e sobe aos poucos, enquanto o ICMS e o ISS diminuem até acabar.</li>
         <li><strong>Split payment: sem data oficial.</strong> A previsão divulgada é o segundo semestre de 2027, de forma facultativa.</li>
       </ul>
-    </aside>
+    </details>
 
     <div class="grade">
       <form id="formulario" novalidate>
@@ -179,6 +179,7 @@
 
   <footer>
     <p>Os valores digitados ficam no seu navegador. Eles não são enviados nem salvos.</p>
+    <p><span id="atualizacao" hidden>Última atualização do site: <time id="data-atualizacao"></time>. </span><a href="https://github.com/matheus-camilo-developer/simulador-split-payment">Ver o código no GitHub</a></p>
   </footer>
   <noscript><p class="aviso">Ative o JavaScript para usar o simulador.</p></noscript>
 </body>

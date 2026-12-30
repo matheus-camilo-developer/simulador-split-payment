@@ -107,6 +107,13 @@ $('tema').addEventListener('click', () => {
 rotularTema();
 $('tema').hidden = false;
 
+// Data em que o servidor publicou esta página. Muda sozinha a cada publicação.
+const publicadoEm = new Date(document.lastModified);
+if (!Number.isNaN(publicadoEm.getTime())) {
+  $('data-atualizacao').textContent = publicadoEm.toLocaleDateString('pt-BR');
+  $('atualizacao').hidden = false;
+}
+
 form.addEventListener('submit', (e) => e.preventDefault());
 // Guarda o último texto válido de cada campo, para desfazer entradas recusadas.
 const ultimoValido = new Map(CAMPOS.map((id) => [id, $(id).value]));
