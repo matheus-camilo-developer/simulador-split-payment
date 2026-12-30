@@ -9,9 +9,9 @@
   <meta name="description" content="Estime quanto do faturamento mensal da sua empresa será retido pelo split payment do IBS e da CBS.">
   <title>Simulador de split payment</title>
   <link rel="icon" href="data:,">
-  <script src="js/tema.js?v=20261230-3"></script>
-  <link rel="stylesheet" href="css/style.css?v=20261230-3">
-  <script type="module" src="js/app.js?v=20261230-3"></script>
+  <script src="js/tema.js?v=20261230-4"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261230-4">
+  <script type="module" src="js/app.js?v=20261230-4"></script>
 </head>
 <body>
   <header class="topo">
@@ -65,7 +65,8 @@
 
           <div class="campo">
             <label for="bruto">Faturamento bruto mensal (R$)</label>
-            <input id="bruto" class="grande" data-tipo="moeda" inputmode="decimal" maxlength="24" autocomplete="off" placeholder="100.000,00" aria-describedby="erro-bruto">
+            <input id="bruto" class="grande" data-tipo="moeda" inputmode="decimal" maxlength="24" autocomplete="off" placeholder="100.000,00" aria-describedby="dica-bruto erro-bruto">
+            <p class="dica" id="dica-bruto">Digite também os centavos. Os pontos e a vírgula entram sozinhos.</p>
             <p class="erro" id="erro-bruto"></p>
           </div>
 

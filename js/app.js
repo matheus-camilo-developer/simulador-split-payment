@@ -1,5 +1,5 @@
-import { CONFIG } from './config.js?v=20261230-3';
-import { calcular, lerNumero, limparEntrada, LIMITE_MOEDA } from './calculo.js?v=20261230-3';
+import { CONFIG } from './config.js?v=20261230-4';
+import { calcular, lerNumero, limparEntrada, mascararMoeda, LIMITE_MOEDA } from './calculo.js?v=20261230-4';
 
 const $ = (id) => document.getElementById(id);
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -151,11 +151,49 @@ form.addEventListener('submit', (e) => e.preventDefault());
 // Guarda o último texto válido de cada campo, para desfazer entradas recusadas.
 const ultimoValido = new Map(CAMPOS.map((id) => [id, $(id).value]));
 
-/** Aplica a limpeza ao campo. Devolve uma mensagem se a entrada foi recusada. */
-function filtrar(campo) {
+const soDigitos = (texto) => texto.replace(/\D/g, '');
+
+/** Digitação em campo de reais: devolve o texto com máscara, ou null se recusado. */
+function mascararDigitacao(campo, tipo, anterior) {
+  let texto = campo.value;
+  const apagando = tipo.startsWith('delete');
+  // Apagar só um ponto ou vírgula não muda o número: apaga o dígito vizinho.
+  if (apagando && texto !== '' && soDigitos(texto) === soDigitos(anterior)) {
+    const cursor = campo.selectionEnd;
+    const antes = texto.slice(0, cursor);
+    const depois = texto.slice(cursor);
+    if (tipo === 'deleteContentForward') {
+      texto = antes + depois.replace(/\d/, '');
+      campo.value = texto;
+      campo.setSelectionRange(cursor, cursor);
+    } else {
+      texto = antes.replace(/\d(\D*)$/, '$1') + depois;
+    }
+  }
+  return mascararMoeda(texto, apagando);
+}
+
+/** Texto colado ou preenchido de uma vez: vale o número como está escrito. */
+function formatarColado(texto) {
+  const limpo = limparEntrada(texto, 'moeda');
+  if (!limpo) return limpo;
+  const n = lerNumero(limpo);
+  return Number.isNaN(n) ? null : decimal.format(n);
+}
+
+/** Limpa e formata o campo. Devolve uma mensagem se a entrada foi recusada. */
+function filtrar(campo, evento) {
   const ehMoeda = campo.dataset.tipo === 'moeda';
-  const limpo = limparEntrada(campo.value, ehMoeda ? 'moeda' : 'percentual');
-  const aceito = limpo ?? ultimoValido.get(campo.id);
+  const anterior = ultimoValido.get(campo.id);
+  const tipo = evento.inputType ?? '';
+  const digitou = tipo.startsWith('delete') || tipo === 'insertCompositionText'
+    || (tipo === 'insertText' && evento.data?.length === 1);
+  let novo;
+  if (!ehMoeda) novo = limparEntrada(campo.value, 'percentual');
+  else if (digitou) novo = mascararDigitacao(campo, tipo, anterior);
+  else novo = formatarColado(campo.value);
+
+  const aceito = novo ?? anterior;
   if (campo.value !== aceito) {
     const doFim = campo.value.length - campo.selectionEnd;
     campo.value = aceito;
@@ -163,14 +201,14 @@ function filtrar(campo) {
     campo.setSelectionRange(cursor, cursor);
   }
   ultimoValido.set(campo.id, aceito);
-  if (limpo !== null) return '';
+  if (novo !== null) return '';
   return ehMoeda
-    ? 'Use só números, com até 2 casas decimais. O máximo é R$ 1 bilhão.'
+    ? 'Use só números. O máximo é R$ 1 bilhão.'
     : 'Use só números de 0 a 100, com até 4 casas decimais.';
 }
 
 form.addEventListener('input', (e) => {
-  const recusa = CAMPOS.includes(e.target.id) ? filtrar(e.target) : '';
+  const recusa = CAMPOS.includes(e.target.id) ? filtrar(e.target, e) : '';
   atualizar();
   if (recusa) marcarErro(e.target.id, recusa);
 });

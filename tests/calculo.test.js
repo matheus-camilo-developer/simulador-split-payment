@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { calcular, lerNumero, limparEntrada, LIMITE_MOEDA } from '../js/calculo.js';
+import { calcular, lerNumero, limparEntrada, mascararMoeda, LIMITE_MOEDA } from '../js/calculo.js';
 
 const perto = (real, esperado) =>
   assert.ok(Math.abs(real - esperado) < 0.005, `${real} deveria ser ${esperado}`);
@@ -94,4 +94,17 @@ test('página e módulos usam a mesma versão de arquivos', () => {
   const versoes = new Set(locais.map((c) => c.split('?v=')[1]));
   assert.equal(versoes.size, 1);
   assert.ok(!versoes.has(undefined));
+});
+
+test('máscara de reais durante a digitação', () => {
+  let campo = '';
+  const passos = [];
+  for (const tecla of '10000000') passos.push(campo = mascararMoeda(campo + tecla));
+  assert.deepEqual(passos, ['0,01', '0,10', '1,00', '10,00', '100,00', '1.000,00', '10.000,00', '100.000,00']);
+  assert.equal(mascararMoeda('100.000,00,'), '100.000,00');
+  assert.equal(mascararMoeda('0'), '0,00');
+  assert.equal(mascararMoeda('0,0', true), '');
+  assert.equal(mascararMoeda(''), '');
+  assert.equal(mascararMoeda('100000000000'), '1.000.000.000,00');
+  for (const ruim of ['100000000001', '1a', '-5', '9'.repeat(400)]) assert.equal(mascararMoeda(ruim), null, ruim);
 });

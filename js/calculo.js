@@ -13,6 +13,21 @@ export function limparEntrada(texto, tipo) {
   return t.length <= 16 && !(lerNumero(t) > LIMITE_MOEDA) ? t : null;
 }
 
+/**
+ * Máscara de reais para a digitação: os números entram pelos centavos, e os
+ * pontos e a vírgula são colocados sozinhos ("12345" vira "123,45").
+ * Devolve null se houver outro caractere ou se passar do limite.
+ */
+export function mascararMoeda(texto, apagando = false) {
+  const t = String(texto).replace(/[\s.,]/g, '');
+  if (!/^\d*$/.test(t)) return null;
+  const centavos = t.replace(/^0+/, '');
+  if (centavos === '') return t === '' || apagando ? '' : '0,00';
+  if (centavos.length > 12 || Number(centavos) > LIMITE_MOEDA * 100) return null;
+  const c = centavos.padStart(3, '0');
+  return `${c.slice(0, -2).replace(/\B(?=(\d{3})+$)/g, '.')},${c.slice(-2)}`;
+}
+
 /** Converte texto em pt-BR ("R$ 100.000,50") em número. Vazio ou inválido vira NaN. */
 export function lerNumero(texto) {
   let t = String(texto).replace(/R\$|%|\s/g, '');
