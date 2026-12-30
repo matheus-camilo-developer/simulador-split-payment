@@ -95,9 +95,9 @@ input[aria-invalid=true] { border: 2px solid var(--erro); }
 .erro:empty { display: none; }
 summary { min-height: 2.75rem; padding: .6rem 0; font-weight: 600; color: var(--verde); cursor: pointer; }
 details[open] summary { margin-bottom: .75rem; }
-.aviso summary { padding: .75rem 0; color: inherit; }
-.aviso summary h2 { display: inline; margin: 0; }
-.aviso[open] summary { margin-bottom: 0; }
+.aviso summary, .cartao summary { padding: .75rem 0; color: inherit; }
+.aviso summary h2, .cartao summary h3 { display: inline; margin: 0; }
+.aviso[open] summary, .cartao[open] summary { margin-bottom: 0; }
 .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
 #vazio { margin: 0; color: var(--suave); }
@@ -137,14 +137,17 @@ dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .principal:hover { filter: brightness(1.12); }
 .so-impressao { display: none; }
 
-.glossario { padding-top: 2.5rem; }
-.termos { display: grid; gap: 1.5rem; }
+.glossario { padding-top: 5rem; }
 .glossario h2 { margin-bottom: 1rem; }
-.termos h3 { margin-top: 0; }
-.termos p { margin: 0 0 .5rem; }
-@media (min-width: 52rem) {
-  .termos { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.cartao {
+  margin-bottom: 1rem;
+  padding: 0 1.25rem;
+  background: var(--painel);
+  border: 2px solid var(--borda-campo);
+  border-radius: 8px;
 }
+.cartao[open] { padding-bottom: 1rem; }
+.cartao p { margin: 0 0 .5rem; max-width: 52rem; }
 
 .texto { max-width: 44rem; padding: 2.5rem 0 1rem; }
 .texto h2:not(:first-child) { margin-top: 2rem; }
