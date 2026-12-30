@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --fundo: light-dark(#f4f6f5, #121917);
   --painel: light-dark(#ffffff, #1b2522);
   --texto: light-dark(#17211e, #e8eeeb);
@@ -12,6 +12,7 @@
   --aviso-fundo: light-dark(#fff0c2, #3b3010);
   --aviso-borda: light-dark(#a87400, #e2b33c);
 }
+:root[data-tema=escuro] { color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
@@ -21,8 +22,22 @@ body {
   font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 .topo, main, footer { width: min(66rem, 100% - 2rem); margin-inline: auto; }
-.topo { padding: 2.5rem 0 1.25rem; }
+.topo { padding: 1rem 0 1.25rem; }
 h1 { margin: 0 0 .6rem; font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
+#tema {
+  display: block;
+  min-height: 2.75rem;
+  margin: 0 0 1rem auto;
+  padding: .5rem 1rem;
+  border: 1px solid var(--borda-campo);
+  border-radius: 6px;
+  background: var(--painel);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#tema:hover { border-color: var(--verde); color: var(--verde); }
 .topo p { margin: 0; max-width: 42rem; color: var(--suave); font-size: 1.08rem; }
 h2 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 .5rem; }
 h3 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
@@ -102,7 +117,8 @@ dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 footer { padding: 1rem 0 2.5rem; color: var(--suave); border-top: 1px solid var(--linha); }
 
 @media print {
-  :root { color-scheme: light; }
+  :root { color-scheme: light !important; }
+  #tema { display: none; }
   body { background: #fff; }
   .barra { print-color-adjust: exact; }
 }

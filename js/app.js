@@ -86,6 +86,26 @@ function atualizar() {
   mostrarLinha('saldo', r.saldoCredito);
 }
 
+// Tema: claro por padrão; o escuro só entra se a pessoa escolher.
+const raiz = document.documentElement;
+const outroTema = () => (raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro');
+
+function rotularTema() {
+  $('tema').textContent = `Usar modo ${outroTema()}`;
+}
+
+$('tema').addEventListener('click', () => {
+  raiz.dataset.tema = outroTema();
+  try {
+    localStorage.setItem('tema', raiz.dataset.tema);
+  } catch {
+    // Sem armazenamento, a escolha vale só para esta visita.
+  }
+  rotularTema();
+});
+rotularTema();
+$('tema').hidden = false;
+
 form.addEventListener('submit', (e) => e.preventDefault());
 form.addEventListener('input', atualizar);
 form.addEventListener('change', (e) => {
