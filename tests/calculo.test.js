@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { calcular, lerNumero, limparEntrada, LIMITE_MOEDA } from '../js/calculo.js';
 
 const perto = (real, esperado) =>
@@ -83,4 +84,14 @@ test('campos aceitam só números e têm limite de tamanho', () => {
   const ruins = ['abc', '-5', '1e9', '1a', '<b>1</b>', '10,555', '1,2,3', '1.000.000.000,01', '1000000001', '2000000000', '9'.repeat(400), '.'.repeat(30), '１２'];
   for (const ruim of ruins) assert.equal(limparEntrada(ruim, 'moeda'), null, ruim);
   for (const ruim of ['abc', '-1', '1000', '1,23456', 'R$1']) assert.equal(limparEntrada(ruim, 'percentual'), null, ruim);
+});
+
+test('página e módulos usam a mesma versão de arquivos', () => {
+  const ler = (arquivo) => readFileSync(new URL(`../${arquivo}`, import.meta.url), 'utf8');
+  const texto = ler('index.html') + ler('js/app.js');
+  const locais = texto.match(/(?:css|js|\.)\/[a-z]+\.(?:css|js)[^"']*/g);
+  assert.equal(locais.length, 5);
+  const versoes = new Set(locais.map((c) => c.split('?v=')[1]));
+  assert.equal(versoes.size, 1);
+  assert.ok(!versoes.has(undefined));
 });

@@ -53,12 +53,12 @@ a { color: var(--verde); }
 }
 details.aviso { padding-block: 0; }
 details.aviso[open] { padding-bottom: 1rem; }
-.datas { margin-bottom: 1.5rem; }
+.grade { margin-top: 1.5rem; }
 .aviso p { margin: 0; max-width: 52rem; }
 .aviso p + p { margin-top: .5rem; }
-.datas { background: var(--painel); border-color: var(--borda-campo); }
-.datas ul { margin: 0; padding-left: 1.2rem; max-width: 52rem; }
-.datas li + li { margin-top: .35rem; }
+.neutro { background: var(--painel); border-color: var(--borda-campo); }
+.aviso ul { margin: 0; padding-left: 1.2rem; max-width: 52rem; }
+.aviso li + li { margin-top: .35rem; }
 
 .grade { display: grid; gap: 1.5rem; align-items: start; }
 .grade > * { min-width: 0; }
@@ -95,9 +95,9 @@ input[aria-invalid=true] { border: 2px solid var(--erro); }
 .erro:empty { display: none; }
 summary { min-height: 2.75rem; padding: .6rem 0; font-weight: 600; color: var(--verde); cursor: pointer; }
 details[open] summary { margin-bottom: .75rem; }
-.aviso summary, .cartao summary { padding: .75rem 0; color: inherit; }
-.aviso summary h2, .cartao summary h3 { display: inline; margin: 0; }
-.aviso[open] summary, .cartao[open] summary { margin-bottom: 0; }
+.aviso summary { padding: .75rem 0; color: inherit; }
+.aviso summary :is(h2, h3) { display: inline; margin: 0; font-size: 1.2rem; line-height: 1.3; }
+.aviso[open] summary { margin-bottom: 0; }
 .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
 #vazio { margin: 0; color: var(--suave); }
@@ -138,16 +138,7 @@ dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .so-impressao { display: none; }
 
 .glossario { padding-top: 5rem; }
-.glossario h2 { margin-bottom: 1rem; }
-.cartao {
-  margin-bottom: 1rem;
-  padding: 0 1.25rem;
-  background: var(--painel);
-  border: 2px solid var(--borda-campo);
-  border-radius: 8px;
-}
-.cartao[open] { padding-bottom: 1rem; }
-.cartao p { margin: 0 0 .5rem; max-width: 52rem; }
+.glossario > h2 { margin-bottom: 1rem; }
 
 .texto { max-width: 44rem; padding: 2.5rem 0 1rem; }
 .texto h2:not(:first-child) { margin-top: 2rem; }

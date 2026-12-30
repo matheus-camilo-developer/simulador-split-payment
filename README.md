@@ -27,6 +27,10 @@ Testes (Node 22 ou mais novo): `npm test`
 
 Edite `js/config.js`, incluindo a data de referência. Revise também os textos "O que ainda é incerto" e "Fontes" em `index.html`.
 
+## Antes de publicar uma mudança
+
+Troque o número depois de `?v=` em `index.html` e `js/app.js`, usando o mesmo nos dois. Sem isso, o navegador pode misturar arquivos novos com antigos por até 10 minutos.
+
 ## Limites da estimativa
 
 - Não calcula Simples Nacional com tudo no DAS nem MEI.
