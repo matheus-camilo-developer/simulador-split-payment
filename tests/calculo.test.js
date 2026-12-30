@@ -75,10 +75,12 @@ test('leitura de números em pt-BR', () => {
 
 test('campos aceitam só números e têm limite de tamanho', () => {
   assert.equal(limparEntrada(' R$ 100.000,50 ', 'moeda'), '100.000,50');
-  assert.equal(limparEntrada('999.999.999.999,99', 'moeda'), '999.999.999.999,99');
+  for (const ok of ['1.000.000.000,00', '1000000000', '999.999.999,99']) assert.equal(limparEntrada(ok, 'moeda'), ok);
+  assert.equal(LIMITE_MOEDA, 1e9);
+  perto(caso({ bruto: LIMITE_MOEDA }).retido, 95022624.43);
   assert.equal(limparEntrada('', 'moeda'), '');
   assert.equal(limparEntrada('10,4%', 'percentual'), '10,4');
-  const ruins = ['abc', '-5', '1e9', '1a', '<b>1</b>', '10,555', '1,2,3', '9'.repeat(13), '9'.repeat(400), '.'.repeat(30), '１２'];
+  const ruins = ['abc', '-5', '1e9', '1a', '<b>1</b>', '10,555', '1,2,3', '1.000.000.000,01', '1000000001', '2000000000', '9'.repeat(400), '.'.repeat(30), '１２'];
   for (const ruim of ruins) assert.equal(limparEntrada(ruim, 'moeda'), null, ruim);
   for (const ruim of ['abc', '-1', '1000', '1,23456', 'R$1']) assert.equal(limparEntrada(ruim, 'percentual'), null, ruim);
 });

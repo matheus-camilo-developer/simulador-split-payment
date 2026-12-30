@@ -1,5 +1,5 @@
-/** Maior valor aceito nos campos em reais: 12 dígitos antes da vírgula. */
-export const LIMITE_MOEDA = 999_999_999_999.99;
+/** Maior valor mensal aceito nos campos em reais: R$ 1 bilhão. */
+export const LIMITE_MOEDA = 1_000_000_000;
 
 /**
  * Limpa o texto digitado ou colado e devolve só o número, ou null se ele não servir.
@@ -9,8 +9,8 @@ export function limparEntrada(texto, tipo) {
   const t = String(texto).replace(/\s/g, '').replace(tipo === 'moeda' ? /^R\$/ : /%$/, '');
   if (tipo !== 'moeda') return /^\d{0,3}([.,]\d{0,4})?$/.test(t) ? t : null;
   if (!/^[\d.]*(,\d{0,2})?$/.test(t)) return null;
-  const [inteiros] = t.split(',');
-  return inteiros.replace(/\./g, '').length <= 12 && t.length <= 18 ? t : null;
+  // 16 é o tamanho de "1.000.000.000,00".
+  return t.length <= 16 && !(lerNumero(t) > LIMITE_MOEDA) ? t : null;
 }
 
 /** Converte texto em pt-BR ("R$ 100.000,50") em número. Vazio ou inválido vira NaN. */

@@ -29,7 +29,7 @@ function lerCampos() {
     let erro = '';
     if (id === 'bruto' && texto === '') valido = false;
     else if (Number.isNaN(numero)) erro = ehMoeda ? 'Digite um valor, como 100.000,00.' : 'Digite um percentual de 0 a 100.';
-    else if (ehMoeda && numero > LIMITE_MOEDA) erro = 'O valor máximo é 999.999.999.999,99.';
+    else if (ehMoeda && numero > LIMITE_MOEDA) erro = 'O valor máximo é R$ 1 bilhão.';
     else if (!ehMoeda && numero > 100) erro = 'Digite um percentual de 0 a 100.';
     else if (id === 'icmsIss' && numero > v.bruto) erro = 'Não pode ser maior que o faturamento.';
     marcarErro(id, erro);
@@ -132,7 +132,7 @@ function filtrar(campo) {
   ultimoValido.set(campo.id, aceito);
   if (limpo !== null) return '';
   return ehMoeda
-    ? 'Use só números, com até 12 dígitos e 2 casas decimais.'
+    ? 'Use só números, com até 2 casas decimais. O máximo é R$ 1 bilhão.'
     : 'Use só números de 0 a 100, com até 4 casas decimais.';
 }
 
