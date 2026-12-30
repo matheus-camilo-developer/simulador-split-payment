@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Estime quanto do faturamento mensal da sua empresa será retido pelo split payment do IBS e da CBS.">
+  <title>Simulador de split payment</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>Quanto o split payment vai tirar do seu caixa?</h1>
+    <p>Informe o faturamento mensal e veja quanto de IBS e CBS seria separado no pagamento, antes de o dinheiro chegar à sua conta.</p>
+  </header>
+
+  <main>
+    <aside class="aviso" aria-labelledby="aviso-titulo">
+      <h2 id="aviso-titulo">Esta ferramenta não substitui um contador</h2>
+      <p>Os valores são apenas <strong>estimativas</strong> do que seria retido e do que restaria com o split payment. Eles não substituem a consultoria de um contador especializado. Fale com um antes de tomar decisões.</p>
+    </aside>
+
+    <div class="grade">
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="regime">Regime tributário</label>
+          <select id="regime">
+            <option value="real">Lucro Real</option>
+            <option value="presumido">Lucro Presumido</option>
+            <option value="hibrido">Simples Nacional, com IBS/CBS fora do DAS (híbrido)</option>
+            <option value="simples">Simples Nacional, com tudo no DAS</option>
+            <option value="mei">MEI</option>
+          </select>
+        </div>
+
+        <div id="campos-calculo">
+          <div class="campo">
+            <label for="bruto">Faturamento bruto mensal (R$)</label>
+            <input id="bruto" class="grande" data-tipo="moeda" inputmode="decimal" autocomplete="off" placeholder="100.000,00" aria-describedby="erro-bruto">
+            <p class="erro" id="erro-bruto"></p>
+          </div>
+
+          <fieldset class="campo">
+            <legend>Esse valor já inclui IBS e CBS?</legend>
+            <label class="opcao"><input type="radio" name="modo" value="incluido" checked> <span>Sim, é tudo o que o cliente paga</span></label>
+            <label class="opcao"><input type="radio" name="modo" value="fora"> <span>Não, o imposto é somado por cima</span></label>
+          </fieldset>
+
+          <details>
+            <summary>Ajustar a estimativa (opcional)</summary>
+            <div class="campo">
+              <label for="percentualSplit">Vendas sujeitas ao split (%)</label>
+              <input id="percentualSplit" inputmode="decimal" autocomplete="off" value="100" aria-describedby="dica-split erro-percentualSplit">
+              <p class="dica" id="dica-split">100% é o cenário máximo. Na primeira fase prevista, entram só vendas para empresas, sem cartão.</p>
+              <p class="erro" id="erro-percentualSplit"></p>
+            </div>
+            <div class="campo">
+              <label for="icmsIss">ICMS e ISS embutidos no faturamento (R$ por mês)</label>
+              <input id="icmsIss" data-tipo="moeda" data-opcional inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="dica-icms erro-icmsIss">
+              <p class="dica" id="dica-icms">Até 2032, eles ficam fora da base do IBS e da CBS. Sem esse dado, a retenção sai maior que a real.</p>
+              <p class="erro" id="erro-icmsIss"></p>
+            </div>
+            <div class="campo">
+              <label for="compras">Compras que geram crédito (R$ por mês)</label>
+              <input id="compras" data-tipo="moeda" data-opcional inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="dica-compras erro-compras">
+              <p class="dica" id="dica-compras">Valor pago aos fornecedores, com IBS e CBS. Supõe compras com alíquota cheia.</p>
+              <p class="erro" id="erro-compras"></p>
+            </div>
+            <div class="campo">
+              <label for="reducao">Redução de alíquota do setor</label>
+              <select id="reducao">
+                <option value="0">Sem redução</option>
+                <option value="30">30%, como algumas profissões regulamentadas</option>
+                <option value="60">60%, como saúde e educação</option>
+                <option value="100">100%, alíquota zero</option>
+              </select>
+              <p class="dica">Confirme com seu contador se a sua atividade tem direito.</p>
+            </div>
+            <div class="dupla">
+              <div class="campo">
+                <label for="cbs">CBS (%)</label>
+                <input id="cbs" inputmode="decimal" autocomplete="off" aria-describedby="erro-cbs">
+                <p class="erro" id="erro-cbs"></p>
+              </div>
+              <div class="campo">
+                <label for="ibs">IBS (%)</label>
+                <input id="ibs" inputmode="decimal" autocomplete="off" aria-describedby="erro-ibs">
+                <p class="erro" id="erro-ibs"></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </form>
+
+      <section class="painel" aria-label="Resultado da estimativa" aria-live="polite" aria-atomic="true">
+        <p id="vazio">Digite o faturamento bruto mensal para ver a estimativa.</p>
+
+        <div id="fora-do-calculo" hidden>
+          <h2>Esta conta não vale para o seu regime</h2>
+          <p id="texto-simples">No Simples Nacional com tudo no DAS, o IBS e a CBS seguem as faixas do Simples, e não as alíquotas usadas aqui. Aplicá-las daria um valor errado. O split também pode alcançar o Simples, então confirme com seu contador como ficará o seu caso.</p>
+          <p id="texto-mei">O MEI paga um valor fixo mensal no DAS, e não um percentual sobre cada venda. Por isso, as alíquotas usadas aqui não se aplicam.</p>
+        </div>
+
+        <div id="resultado" hidden>
+          <h2>Você deixa de receber na hora</h2>
+          <p class="valor retido" id="r-retido"></p>
+          <p class="apoio"><span id="r-percentual"></span> do que seus clientes pagam no mês</p>
+
+          <div class="barra" aria-hidden="true"><span id="barra-recebe"></span><span id="barra-retido"></span></div>
+
+          <h3>Cai na conta</h3>
+          <p class="valor recebe" id="r-recebe"></p>
+
+          <dl>
+            <div><dt>Total pago pelos clientes</dt><dd id="r-total"></dd></div>
+            <div><dt>CBS retida</dt><dd id="r-cbs"></dd></div>
+            <div><dt>IBS retido</dt><dd id="r-ibs"></dd></div>
+            <div><dt>Retido em 12 meses iguais</dt><dd id="r-ano"></dd></div>
+          </dl>
+
+          <div id="acerto" hidden>
+            <h3>Acerto do imposto no mês</h3>
+            <dl>
+              <div><dt>IBS e CBS sobre as vendas</dt><dd id="r-imposto"></dd></div>
+              <div><dt>Crédito das compras</dt><dd id="r-credito"></dd></div>
+              <div id="l-pagar"><dt>Ainda a pagar depois</dt><dd id="r-pagar"></dd></div>
+              <div id="l-recuperar"><dt>Retido a mais, a recuperar</dt><dd id="r-recuperar"></dd></div>
+              <div id="l-saldo"><dt>Saldo de crédito restante</dt><dd id="r-saldo"></dd></div>
+            </dl>
+            <p class="dica" id="nota-credito">Créditos já compensados antes do pagamento podem reduzir a retenção. Aqui, consideramos que isso ainda não ocorreu.</p>
+          </div>
+
+          <p class="lembrete"><strong>Estimativa, não cálculo oficial.</strong> Confirme os valores com um contador especializado.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="texto">
+      <h2>O que muda no caixa</h2>
+      <p>O valor retido é o IBS e a CBS da própria venda. O split payment não cria outro imposto: ele antecipa o recolhimento. Hoje o dinheiro do imposto passa pela sua conta e pode ser usado até o vencimento. Com o split, ele nem chega a entrar.</p>
+      <p>A conta não inclui outros tributos, como IRPJ, CSLL e contribuições sobre a folha, nem tarifas bancárias. Setores com regime específico, como combustíveis, serviços financeiros e imóveis, seguem outras regras.</p>
+
+      <h2>O que ainda é incerto</h2>
+      <p>Situação em <span id="data-referencia"></span>:</p>
+      <ul>
+        <li><strong>Início do split payment:</strong> não encontramos data em ato oficial. A previsão divulgada é o segundo semestre de 2027, de forma facultativa, só entre empresas e sem cartão.</li>
+        <li><strong>Início da CBS:</strong> um acordo homologado no STF em 21/12/2026 (ADI 8.053) adiou a cobrança para 1º de março de 2027. A decisão ainda depende do Plenário.</li>
+        <li><strong>Alíquotas:</strong> a conta usa CBS de 10,4% e IBS de 0,1%, previstos para 2027. O IBS sobe a partir de 2029.</li>
+      </ul>
+
+      <h2>Fontes</h2>
+      <ul>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">Lei Complementar 214/2025</a>: base de cálculo (art. 12), split payment (arts. 31 a 35) e alíquotas de transição (arts. 344 e 347)</li>
+        <li><a href="https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html">Resolução do Senado 61/2026</a>: CBS de referência de 10,5% em 2027</li>
+        <li><a href="https://lefosse.com/noticias/alerta/stf-adia-cobranca-cbs-ibs-imposto-sel/">Lefosse</a>: adiamento da cobrança no STF</li>
+        <li><a href="https://mistrelloassessoria.com.br/insights/split-payment-em-2027-quando-comeca/">Mistrello</a>: situação do cronograma do split payment</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Os valores digitados ficam no seu navegador. Nada é enviado nem salvo.</p>
+  </footer>
+  <noscript><p class="aviso">Ative o JavaScript para usar o simulador.</p></noscript>
+</body>
+</html>

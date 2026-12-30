@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#f4f6f5, #121917);
+  --painel: light-dark(#ffffff, #1b2522);
+  --texto: light-dark(#17211e, #e8eeeb);
+  --suave: light-dark(#52605b, #a9b8b2);
+  --linha: light-dark(#cbd4d0, #3a4843);
+  --borda-campo: light-dark(#75837d, #82938c);
+  --verde: light-dark(#0b6b50, #63cda6);
+  --retido: light-dark(#a63d16, #ff9e75);
+  --erro: light-dark(#b3201b, #ff9a94);
+  --aviso-fundo: light-dark(#fff0c2, #3b3010);
+  --aviso-borda: light-dark(#a87400, #e2b33c);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.topo, main, footer { width: min(66rem, 100% - 2rem); margin-inline: auto; }
+.topo { padding: 2.5rem 0 1.25rem; }
+h1 { margin: 0 0 .6rem; font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
+.topo p { margin: 0; max-width: 42rem; color: var(--suave); font-size: 1.08rem; }
+h2 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 .5rem; }
+h3 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
+a { color: var(--verde); }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+
+.aviso {
+  background: var(--aviso-fundo);
+  border: 2px solid var(--aviso-borda);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.aviso p { margin: 0; max-width: 52rem; }
+
+.grade { display: grid; gap: 1.5rem; align-items: start; }
+.grade > * { min-width: 0; }
+form, .painel {
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+@media (min-width: 52rem) {
+  .grade { grid-template-columns: 1fr 1fr; }
+}
+
+.campo { margin: 0 0 1.25rem; padding: 0; border: 0; min-width: 0; }
+.campo > label:not(.opcao), legend { display: block; padding: 0; margin-bottom: .35rem; font-weight: 600; }
+input:not([type=radio]), select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--borda-campo);
+  border-radius: 6px;
+  background: var(--fundo);
+  color: inherit;
+  font: inherit;
+}
+input::placeholder { color: var(--suave); opacity: 1; }
+input.grande { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+input.grande::placeholder { font-weight: 400; }
+input[aria-invalid=true] { border: 2px solid var(--erro); }
+.opcao { display: flex; gap: .6rem; align-items: center; min-height: 2.5rem; cursor: pointer; }
+.opcao input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--verde); }
+.dica { margin: .3rem 0 0; color: var(--suave); font-size: .9rem; }
+.erro { margin: .3rem 0 0; color: var(--erro); font-size: .9rem; }
+.erro:empty { display: none; }
+summary { min-height: 2.75rem; padding: .6rem 0; font-weight: 600; color: var(--verde); cursor: pointer; }
+details[open] summary { margin-bottom: .75rem; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+#vazio { margin: 0; color: var(--suave); }
+.valor {
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.retido { color: var(--retido); }
+.recebe { color: var(--verde); }
+.apoio { margin: .25rem 0 0; color: var(--suave); }
+.barra { display: flex; gap: 2px; height: 1rem; margin: 1.25rem 0 0; border-radius: 4px; overflow: hidden; }
+#barra-recebe { background: var(--verde); }
+#barra-retido { background: var(--retido); }
+dl { margin: 1rem 0 0; }
+dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .5rem 0; border-top: 1px solid var(--linha); }
+dt { color: var(--suave); }
+dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lembrete { margin: 1.25rem 0 0; padding: .75rem 1rem; background: var(--aviso-fundo); border-radius: 6px; }
+
+.texto { max-width: 44rem; padding: 2.5rem 0 1rem; }
+.texto h2:not(:first-child) { margin-top: 2rem; }
+.texto li { margin-bottom: .5rem; }
+footer { padding: 1rem 0 2.5rem; color: var(--suave); border-top: 1px solid var(--linha); }
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; }
+  .barra { print-color-adjust: exact; }
+}

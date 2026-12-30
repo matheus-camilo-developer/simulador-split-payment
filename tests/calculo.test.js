@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { calcular, lerNumero } from '../js/calculo.js';
+
+const perto = (real, esperado) =>
+  assert.ok(Math.abs(real - esperado) < 0.005, `${real} deveria ser ${esperado}`);
+const caso = (extra = {}) => calcular({ bruto: 100000, cbs: 10.4, ibs: 0.1, ...extra });
+
+test('imposto incluído', () => {
+  const r = caso();
+  perto(r.retido, 9502.26);
+  perto(r.recebe, 90497.74);
+  perto(r.totalPago, 100000);
+  perto(r.retidoCbs + r.retidoIbs, r.retido);
+});
+
+test('imposto somado por cima', () => {
+  const r = caso({ impostoIncluido: false });
+  perto(r.totalPago, 110500);
+  perto(r.retido, 10500);
+  perto(r.recebe, 100000);
+});
+
+test('metade das vendas no split retém metade e deixa o resto a pagar', () => {
+  const r = caso({ percentualSplit: 50 });
+  perto(r.retido, 4751.13);
+  perto(r.pagarDepois, 4751.13);
+});
+
+test('redução de alíquota', () => {
+  perto(caso({ impostoIncluido: false, reducao: 60 }).retido, 4200);
+  const zero = caso({ reducao: 100 });
+  assert.equal(zero.retido, 0);
+  perto(zero.recebe, 100000);
+});
+
+test('crédito menor que o imposto gera valor a recuperar', () => {
+  const r = caso({ impostoIncluido: false, compras: 55250 });
+  perto(r.credito, 5250);
+  perto(r.recuperar, 5250);
+  assert.equal(r.pagarDepois, 0);
+  assert.equal(r.saldoCredito, 0);
+});
+
+test('crédito maior que o imposto', () => {
+  const r = caso({ impostoIncluido: false, compras: 221000 });
+  perto(r.credito, 21000);
+  perto(r.recuperar, 10500);
+  perto(r.saldoCredito, 10500);
+});
+
+test('ICMS/ISS sai da base, mas continua no total pago', () => {
+  const r = caso({ icmsIss: 18000 });
+  perto(r.retido, 7791.86);
+  perto(r.totalPago, 100000);
+});
+
+test('zero e entradas inválidas', () => {
+  const r = calcular({ bruto: 0, cbs: 10.4, ibs: 0.1 });
+  assert.equal(r.retido, 0);
+  assert.equal(r.percentualRetido, 0);
+  for (const ruim of [{ bruto: -1 }, { bruto: NaN }, { icmsIss: 100001 }, { percentualSplit: 101 }, { compras: -5 }]) {
+    assert.throws(() => caso(ruim), RangeError);
+  }
+});
+
+test('leitura de números em pt-BR', () => {
+  assert.equal(lerNumero('R$ 100.000,50'), 100000.5);
+  assert.equal(lerNumero('100.000'), 100000);
+  assert.equal(lerNumero('100000'), 100000);
+  assert.equal(lerNumero('10,4'), 10.4);
+  assert.equal(lerNumero('10.4'), 10.4);
+  for (const ruim of ['', 'abc', '-5', '1,2,3', '1.23,4']) assert.ok(Number.isNaN(lerNumero(ruim)), ruim);
+});
