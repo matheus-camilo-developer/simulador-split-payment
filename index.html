@@ -54,6 +54,19 @@
 
         <div id="campos-calculo">
           <div class="campo">
+            <label for="reducao">Redução de alíquota do setor</label>
+            <select id="reducao" aria-describedby="dica-reducao">
+              <option value="0" selected>Sem redução</option>
+              <option value="60">Saúde (redução de 60%)</option>
+              <option value="60">Educação (redução de 60%)</option>
+              <option value="30">Profissões regulamentadas (redução de 30%)</option>
+              <option value="60">Outro setor com redução de 60%</option>
+              <option value="100">Alíquota zero (redução de 100%)</option>
+            </select>
+            <p class="dica" id="dica-reducao">Nem toda atividade do setor tem direito. Confirme com seu contador.</p>
+          </div>
+
+          <div class="campo">
             <label for="bruto">Faturamento bruto mensal (R$)</label>
             <input id="bruto" class="grande" data-tipo="moeda" inputmode="decimal" autocomplete="off" placeholder="100.000,00" aria-describedby="erro-bruto">
             <p class="erro" id="erro-bruto"></p>
@@ -84,16 +97,6 @@
               <input id="compras" data-tipo="moeda" data-opcional inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="dica-compras erro-compras">
               <p class="dica" id="dica-compras">Valor pago aos fornecedores, com IBS e CBS. Supõe compras com alíquota cheia.</p>
               <p class="erro" id="erro-compras"></p>
-            </div>
-            <div class="campo">
-              <label for="reducao">Redução de alíquota do setor</label>
-              <select id="reducao">
-                <option value="0">Sem redução</option>
-                <option value="30">30%, como algumas profissões regulamentadas</option>
-                <option value="60">60%, como saúde e educação</option>
-                <option value="100">100%, alíquota zero</option>
-              </select>
-              <p class="dica">Confirme com seu contador se a sua atividade tem direito.</p>
             </div>
             <div class="dupla">
               <div class="campo">
