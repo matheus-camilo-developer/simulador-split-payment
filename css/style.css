@@ -137,10 +137,10 @@ dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .principal:hover { filter: brightness(1.12); }
 .so-impressao { display: none; }
 
-.glossario { padding-top: 5rem; }
+.glossario { padding-top: 2.5rem; }
 .glossario > h2 { margin-bottom: 1rem; }
 
-.texto { max-width: 44rem; padding: 2.5rem 0 1rem; }
+.texto { max-width: 44rem; padding: .75rem 0 1rem; }
 .texto h2:not(:first-child) { margin-top: 2rem; }
 .texto li { margin-bottom: .5rem; }
 footer { padding: 1rem 0 2.5rem; color: var(--suave); border-top: 1px solid var(--linha); }

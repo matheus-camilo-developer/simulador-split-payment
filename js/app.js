@@ -1,5 +1,5 @@
-import { CONFIG } from './config.js?v=20261230-2';
-import { calcular, lerNumero, limparEntrada, LIMITE_MOEDA } from './calculo.js?v=20261230-2';
+import { CONFIG } from './config.js?v=20261230-3';
+import { calcular, lerNumero, limparEntrada, LIMITE_MOEDA } from './calculo.js?v=20261230-3';
 
 const $ = (id) => document.getElementById(id);
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
