@@ -52,6 +52,10 @@ a { color: var(--verde); }
   margin-bottom: 1.5rem;
 }
 .aviso p { margin: 0; max-width: 52rem; }
+.aviso p + p { margin-top: .5rem; }
+.datas { background: var(--painel); border-color: var(--borda-campo); }
+.datas ul { margin: 0; padding-left: 1.2rem; max-width: 52rem; }
+.datas li + li { margin-top: .35rem; }
 
 .grade { display: grid; gap: 1.5rem; align-items: start; }
 .grade > * { min-width: 0; }
