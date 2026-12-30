@@ -2,17 +2,14 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="description" content="Estime quanto do faturamento mensal da sua empresa será retido pelo split payment do IBS e da CBS.">
   <title>Simulador de split payment</title>
   <link rel="icon" href="data:,">
-  <script>
-    // Aplica o tema salvo antes de desenhar a página, para ela não piscar.
-    try {
-      if (localStorage.getItem('tema') === 'escuro') document.documentElement.dataset.tema = 'escuro';
-    } catch {}
-  </script>
+  <script src="js/tema.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -68,7 +65,7 @@
 
           <div class="campo">
             <label for="bruto">Faturamento bruto mensal (R$)</label>
-            <input id="bruto" class="grande" data-tipo="moeda" inputmode="decimal" autocomplete="off" placeholder="100.000,00" aria-describedby="erro-bruto">
+            <input id="bruto" class="grande" data-tipo="moeda" inputmode="decimal" maxlength="24" autocomplete="off" placeholder="100.000,00" aria-describedby="erro-bruto">
             <p class="erro" id="erro-bruto"></p>
           </div>
 
@@ -82,31 +79,31 @@
             <summary>Ajustar a estimativa (opcional)</summary>
             <div class="campo">
               <label for="percentualSplit">Vendas sujeitas ao split (%)</label>
-              <input id="percentualSplit" inputmode="decimal" autocomplete="off" value="100" aria-describedby="dica-split erro-percentualSplit">
+              <input id="percentualSplit" inputmode="decimal" maxlength="24" autocomplete="off" value="100" aria-describedby="dica-split erro-percentualSplit">
               <p class="dica" id="dica-split">100% é o cenário máximo. Na primeira fase prevista, entram só vendas para empresas, sem cartão.</p>
               <p class="erro" id="erro-percentualSplit"></p>
             </div>
             <div class="campo">
               <label for="icmsIss">ICMS e ISS embutidos no faturamento (R$ por mês)</label>
-              <input id="icmsIss" data-tipo="moeda" data-opcional inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="dica-icms erro-icmsIss">
+              <input id="icmsIss" data-tipo="moeda" data-opcional inputmode="decimal" maxlength="24" autocomplete="off" placeholder="0,00" aria-describedby="dica-icms erro-icmsIss">
               <p class="dica" id="dica-icms">Até 2032, eles ficam fora da base do IBS e da CBS. Sem esse dado, a retenção sai maior que a real.</p>
               <p class="erro" id="erro-icmsIss"></p>
             </div>
             <div class="campo">
               <label for="compras">Compras que geram crédito (R$ por mês)</label>
-              <input id="compras" data-tipo="moeda" data-opcional inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="dica-compras erro-compras">
+              <input id="compras" data-tipo="moeda" data-opcional inputmode="decimal" maxlength="24" autocomplete="off" placeholder="0,00" aria-describedby="dica-compras erro-compras">
               <p class="dica" id="dica-compras">Valor pago aos fornecedores, com IBS e CBS. Supõe compras com alíquota cheia.</p>
               <p class="erro" id="erro-compras"></p>
             </div>
             <div class="dupla">
               <div class="campo">
                 <label for="cbs">CBS (%)</label>
-                <input id="cbs" inputmode="decimal" autocomplete="off" aria-describedby="erro-cbs">
+                <input id="cbs" inputmode="decimal" maxlength="24" autocomplete="off" aria-describedby="erro-cbs">
                 <p class="erro" id="erro-cbs"></p>
               </div>
               <div class="campo">
                 <label for="ibs">IBS (%)</label>
-                <input id="ibs" inputmode="decimal" autocomplete="off" aria-describedby="erro-ibs">
+                <input id="ibs" inputmode="decimal" maxlength="24" autocomplete="off" aria-describedby="erro-ibs">
                 <p class="erro" id="erro-ibs"></p>
               </div>
             </div>

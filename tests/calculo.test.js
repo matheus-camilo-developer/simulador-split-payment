@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calcular, lerNumero } from '../js/calculo.js';
+import { calcular, lerNumero, limparEntrada, LIMITE_MOEDA } from '../js/calculo.js';
 
 const perto = (real, esperado) =>
   assert.ok(Math.abs(real - esperado) < 0.005, `${real} deveria ser ${esperado}`);
@@ -59,7 +59,7 @@ test('zero e entradas inválidas', () => {
   const r = calcular({ bruto: 0, cbs: 10.4, ibs: 0.1 });
   assert.equal(r.retido, 0);
   assert.equal(r.percentualRetido, 0);
-  for (const ruim of [{ bruto: -1 }, { bruto: NaN }, { icmsIss: 100001 }, { percentualSplit: 101 }, { compras: -5 }]) {
+  for (const ruim of [{ bruto: -1 }, { bruto: NaN }, { icmsIss: 100001 }, { percentualSplit: 101 }, { compras: -5 }, { bruto: Infinity }, { bruto: LIMITE_MOEDA + 1 }, { compras: 1e15 }]) {
     assert.throws(() => caso(ruim), RangeError);
   }
 });
@@ -71,4 +71,14 @@ test('leitura de números em pt-BR', () => {
   assert.equal(lerNumero('10,4'), 10.4);
   assert.equal(lerNumero('10.4'), 10.4);
   for (const ruim of ['', 'abc', '-5', '1,2,3', '1.23,4']) assert.ok(Number.isNaN(lerNumero(ruim)), ruim);
+});
+
+test('campos aceitam só números e têm limite de tamanho', () => {
+  assert.equal(limparEntrada(' R$ 100.000,50 ', 'moeda'), '100.000,50');
+  assert.equal(limparEntrada('999.999.999.999,99', 'moeda'), '999.999.999.999,99');
+  assert.equal(limparEntrada('', 'moeda'), '');
+  assert.equal(limparEntrada('10,4%', 'percentual'), '10,4');
+  const ruins = ['abc', '-5', '1e9', '1a', '<b>1</b>', '10,555', '1,2,3', '9'.repeat(13), '9'.repeat(400), '.'.repeat(30), '１２'];
+  for (const ruim of ruins) assert.equal(limparEntrada(ruim, 'moeda'), null, ruim);
+  for (const ruim of ['abc', '-1', '1000', '1,23456', 'R$1']) assert.equal(limparEntrada(ruim, 'percentual'), null, ruim);
 });

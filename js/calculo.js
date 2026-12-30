@@ -1,3 +1,18 @@
+/** Maior valor aceito nos campos em reais: 12 dígitos antes da vírgula. */
+export const LIMITE_MOEDA = 999_999_999_999.99;
+
+/**
+ * Limpa o texto digitado ou colado e devolve só o número, ou null se ele não servir.
+ * Recusa em vez de apagar caracteres, para "-5" não virar "5" nem "1e9" virar "19".
+ */
+export function limparEntrada(texto, tipo) {
+  const t = String(texto).replace(/\s/g, '').replace(tipo === 'moeda' ? /^R\$/ : /%$/, '');
+  if (tipo !== 'moeda') return /^\d{0,3}([.,]\d{0,4})?$/.test(t) ? t : null;
+  if (!/^[\d.]*(,\d{0,2})?$/.test(t)) return null;
+  const [inteiros] = t.split(',');
+  return inteiros.replace(/\./g, '').length <= 12 && t.length <= 18 ? t : null;
+}
+
 /** Converte texto em pt-BR ("R$ 100.000,50") em número. Vazio ou inválido vira NaN. */
 export function lerNumero(texto) {
   let t = String(texto).replace(/R\$|%|\s/g, '');
@@ -26,8 +41,8 @@ export function calcular({
   compras = 0,
   icmsIss = 0,
 }) {
-  if (!entre(bruto, 0, Infinity)) throw new RangeError('Faturamento inválido');
-  if (!entre(compras, 0, Infinity)) throw new RangeError('Compras inválidas');
+  if (!entre(bruto, 0, LIMITE_MOEDA)) throw new RangeError('Faturamento inválido');
+  if (!entre(compras, 0, LIMITE_MOEDA)) throw new RangeError('Compras inválidas');
   if (!entre(icmsIss, 0, bruto)) throw new RangeError('ICMS/ISS inválido');
   for (const p of [cbs, ibs, reducao, percentualSplit]) {
     if (!entre(p, 0, 100)) throw new RangeError('Percentual inválido');
